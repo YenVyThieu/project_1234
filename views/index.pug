@@ -1,0 +1,14 @@
+extends layout
+
+block content
+  h1 Movie Gallery
+
+  .movies-container
+    each movie in movies
+      .movie-card
+        img(src=movie.poster, alt=movie.title)
+        h3= movie.title
+        p.genre= movie.genre
+        p.year Released in #{movie.year}
+        a.button(href=`/movies/${movie._id}`) View Details
+

@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  h2 Add Movie
+  form(action="/movies/add", method="POST")
+    label Name
+    input(type="text", name="name", value=name || '')
+    label Description
+    textarea(name="description")= description || ''
+    label Year
+    input(type="number", name="year", value=year || '')
+    label Genres (comma separated)
+    input(type="text", name="genres", value=genres || '')
+    label Rating
+    input(type="number", name="rating", value=rating || '')
+    button(type="submit") Add Movie

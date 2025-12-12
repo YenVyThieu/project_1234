@@ -1,0 +1,20 @@
+extends ../layout.pug
+
+block content
+  .movie-detail
+    h2= movie.title
+    img(src=movie.image, alt=movie.title)
+    p
+      strong Description: 
+      | #{movie.description}
+    p
+      strong Year: 
+      | #{movie.year}
+    p
+      strong Genres: 
+      | #{movie.genres.join(', ')}
+    p
+      strong Rating: 
+      | #{movie.rating}
+    if user
+      a(href=`/movies/edit/${movie._id}`) Edit Movie

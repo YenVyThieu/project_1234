@@ -1,0 +1,25 @@
+doctype html
+html
+  head
+    title Movies App
+    link(rel="stylesheet", href="/styles.css")
+  body
+    header
+      nav
+        a(href="/") Home
+        if !user
+          a(href="/auth/login") Login
+          a(href="/auth/register") Register
+        else
+          a(href="/movies/add") Add Movie
+          a(href="/auth/logout") Logout
+if success_msg
+  .flash-msg.success #{success_msg}
+
+if error_msg
+  .flash-msg.error #{error_msg}
+
+if error
+  .flash-msg.error #{error}
+
+    block content

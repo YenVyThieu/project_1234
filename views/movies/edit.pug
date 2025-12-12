@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  h2 Edit Movie
+  form(action=`/movies/edit/${movie._id}`, method="POST")
+    label Name
+    input(type="text", name="name", value=movie.name)
+    label Description
+    textarea(name="description")= movie.description
+    label Year
+    input(type="number", name="year", value=movie.year)
+    label Genres (comma separated)
+    input(type="text", name="genres", value=movie.genres.join(','))
+    label Rating
+    input(type="number", name="rating", value=movie.rating)
+    button(type="submit") Update Movie

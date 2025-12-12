@@ -1,0 +1,22 @@
+extends ../layout
+
+block content
+  h1 Movie List
+
+  each movie in movies
+    .movie-card
+      h3= movie.name
+      p= movie.description
+      p Rating: #{movie.rating}
+
+      if movie.author && movie.author.name
+        p Author: #{movie.author.name}
+      else
+        p Author: Unknown
+
+      // Edit + Delete only for owner
+      if user 
+        if movie.author && movie.author._id && movie.author._id.toString() === user._id.toString()
+          a.button(href=`/movies/edit/${movie._id}`) Edit
+          form(action=`/movies/delete/${movie._id}`, method="POST")
+            button(type="submit") Delete
